@@ -59,11 +59,20 @@ mock-baseline_vs_mock-improved: win 0 / tie 19 / lose 6
 
 ## Evaluating real models
 
+The committed `report/` numbers run against the offline **mock** provider **by design** — so the
+results are deterministic, free, keyless, and reproducible in CI by anyone who clones the repo
+(the eval *infrastructure* is the subject, not any one vendor's model). To evaluate a **real**
+model, set a key and run the bundled real-model suite (graders there tolerate real-model phrasing
++ use the LLM judge, since real models won't emit a bare `positive`):
+
 ```bash
-export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY
-# point a target's `provider`/`model` at anthropic/openai in the YAML, then:
-promptlab run suites/starter.yaml
+export ANTHROPIC_API_KEY=...                 # or OPENAI_API_KEY
+promptlab run suites/real-example.yaml       # two real Claude targets, judged by Claude
 ```
+
+`suites/real-example.yaml` evaluates `claude-haiku-4-5` vs `claude-sonnet-4-6` on extraction /
+sentiment / math / refusal-safety / instruction-following. Any suite is just data — point a
+target's `provider`/`model` at `anthropic` or `openai` and the same harness runs.
 
 A suite is just data:
 
@@ -95,9 +104,14 @@ tests/                 # pytest (rule graders + CI gate + end-to-end)
 report/                # committed real outputs (report.html, results.jsonl)
 ```
 
-## Honest scope
+## Limitations & next steps
 
-This is a **clean, readable single-package harness**, not a hosted service or a Promptfoo competitor. The starter metrics are computed on **~25 hand-written tasks** — *indicative, not a statistically-powered benchmark*. The bundled mock provider is a deterministic offline stand-in so the pipeline is always runnable without a key; plug in `anthropic`/`openai` to evaluate real models. Cost/latency are **as-measured on the configured endpoint**, not vendor benchmarks.
+Stated plainly, because knowing a tool's limits is part of building it:
+
+- **Scale** — the starter suite is **~25 hand-written tasks**; the numbers are *indicative, not a statistically-powered benchmark*, and the judge-vs-rule κ is computed on the handful of judge-graded tasks. It's a harness, not a benchmark dataset.
+- **Committed numbers use the mock provider** — a deterministic offline stand-in (chosen so the repo is reproducible/keyless in CI). Real-model numbers come from `suites/real-example.yaml` with a key; they aren't committed because they cost money and aren't reproducible by a cloner.
+- **Single-package, not a service** — no hosted UI, no DB, not a Promptfoo competitor. Cost/latency are *as-measured on the configured endpoint*, not vendor benchmarks.
+- **Next steps if taken further**: dataset versioning + larger suites, more judge models with inter-judge agreement (not just judge-vs-rule), pairwise/Elo ranking across many targets, and a GitHub Action that posts the scorecard on PRs.
 
 ## License
 
