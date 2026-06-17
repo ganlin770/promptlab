@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.promptlab_cache/
+.venv/
+.DS_Store
+# report/ IS committed on purpose (the real artifact); only ignore stray local runs:
+report/*.local.*

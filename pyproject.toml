@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptlab"
+version = "0.1.0"
+description = "A from-scratch hybrid rule + LLM-as-judge evaluation harness for LLM prompts and models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ganlin770", email = "2379286964@qq.com" }]
+keywords = ["llm", "evaluation", "llm-as-judge", "eval-harness", "prompt-engineering"]
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.0",
+    "rich>=13.0",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.40"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+promptlab = "promptlab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["promptlab*"]
