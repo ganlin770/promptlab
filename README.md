@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
-![tests](https://img.shields.io/badge/tests-10%20passing-brightgreen)
+[![CI](https://github.com/ganlin770/promptlab/actions/workflows/ci.yml/badge.svg)](https://github.com/ganlin770/promptlab/actions/workflows/ci.yml)
 ![offline](https://img.shields.io/badge/runs-offline%20(mock%20provider)-blueviolet)
 
 Define an eval suite in YAML, point it at any model or prompt, and get back a **pass-rate / judge-score / latency / cost** scorecard, a **win/tie/lose** comparison, **judge-vs-rule Cohen's κ agreement**, an **HTML report**, and a full **JSONL audit log** — with retry+backoff and response caching for reproducibility. It runs **fully offline** with a built-in mock provider (no API key needed), so the whole pipeline is always inspectable.

@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest
+      - name: Run tests (rule graders + end-to-end suite, offline mock)
+        run: pytest -q
+      - name: Self-eval gate (the harness runs itself as a CI gate)
+        run: python -m promptlab.cli run suites/starter.yaml --provider mock --min-pass-rate 0.7
